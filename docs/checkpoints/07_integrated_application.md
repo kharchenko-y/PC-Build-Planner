@@ -28,7 +28,7 @@ Use a disposable build, not the existing classroom example. Sign in with the pro
 
 ## Verification status
 
-Local execution on the builder redesign matching main's application and test files, with the three new tests: 33 passed, 12 subtests passed (FastAPI 0.128.2, Starlette 0.50.0). Run python -m pytest -q from the checked-out branch to reproduce. The 24 November PythonAnywhere staging run covered the earlier 30-test suite. New tests have not been run on the host. Existing responsive screenshots are in docs/screenshots. Repeat the live authenticated walkthrough before presenting.
+30 November: the combined cache and security changes passed 34 tests and 12 subtests on FastAPI 0.128.2 / Starlette 0.50.0 / pytest 9.0.2. Run `python -m pytest -q` from the checked-out branch to reproduce. The run used an extracted builder release, with application and static-file blob hashes checked against GitHub and both PRs' test changes applied. The 24 November PythonAnywhere staging run covered the earlier 30-test suite. New tests have not been run on the host. Existing responsive screenshots are in docs/screenshots. Repeat the live authenticated walkthrough before presenting.
 
 Account provisioning requires lecturer approval. Compatibility only checks CPU socket and memory type. Final browser, validation, accessibility and release evidence remains for Checkpoint 5. Confirm make-up checkpoint arrangements with lecturer; do not record marks as awarded without confirmation.
 
