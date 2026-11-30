@@ -258,3 +258,34 @@ def test_report_sheet_and_itemized_csv(client):
     assert rows[0] == "Build,Category,Component,Quantity,Unit price (EUR),Subtotal (EUR)"
     assert "Campus PC,Processor,AMD Ryzen 5 7600,1,190.00,190.00" in rows
     assert "Campus PC,Total,,,,375.00" in rows
+
+
+def test_other_owner_cannot_export_build(client):
+    login(client)
+    build_id = campus_pc(client)
+    client.post('/logout', data={'csrf': csrf(client, '/')})
+    login(client, 'admin')
+    for path in ('/report', '/report.csv', '/components/results'):
+        assert client.get(f'{path}?build={build_id}').status_code == 404
+    assert 'Campus PC' not in client.get('/report.csv').text
+
+
+def test_expired_session_is_rejected(client):
+    from db import connection
+    login(client)
+    with connection() as db:
+        db.execute('UPDATE login_sessions SET expires_at = 0')
+    assert client.get('/builds/new').status_code == 401
+
+
+def test_import_rejects_invalid_file_without_changes(client):
+    login(client, 'admin')
+    token = csrf(client, '/components/import')
+    from db import connection
+    with connection() as db:
+        before = db.execute('SELECT COUNT(*) FROM components').fetchone()[0]
+    response = client.post('/components/import', data={'csrf': token},
+                           files={'upload': ('invalid.csv', b'bad,header\n', 'text/csv')})
+    assert 'CSV header' in response.text
+    with connection() as db:
+        assert db.execute('SELECT COUNT(*) FROM components').fetchone()[0] == before
