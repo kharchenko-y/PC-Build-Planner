@@ -1,31 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Request and data flow">
-<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L11 6 L0 11" fill="none" stroke="#087a73" stroke-width="1.8"/></marker></defs>
-<rect width="1200" height="400" rx="26" fill="#f0f5f4"/>
-<text x="42" y="49" font-family="system-ui,sans-serif" font-size="32" font-weight="750" fill="#172f34" text-anchor="start">Request and data flow</text>
-<text x="42" y="79" font-family="system-ui,sans-serif" font-size="17" font-weight="450" fill="#3d5656" text-anchor="start">Example: create a build and navigate to its saved details</text>
-<rect x="40" y="129" width="244" height="135" rx="12" fill="#17464a" stroke="#17464a"/>
-<text x="57" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#fff" text-anchor="start">01 · Browser</text>
-<text x="57" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">POST title, budget, CSRF</text>
-<text x="57" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Submit the HTML form</text>
-<text x="57" y="226" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Wait for redirect</text>
-<rect x="323" y="129" width="244" height="135" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<text x="340" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#172f34" text-anchor="start">02 · FastAPI</text>
-<text x="340" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Resolve signed-in user</text>
-<text x="340" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Validate token and data</text>
-<text x="340" y="226" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Bind owner and values</text>
-<rect x="606" y="129" width="244" height="135" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<text x="623" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#172f34" text-anchor="start">03 · SQLite</text>
-<text x="623" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Enable foreign keys</text>
-<text x="623" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Insert in a transaction</text>
-<text x="623" y="226" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Commit and return new ID</text>
-<rect x="889" y="129" width="270" height="135" rx="12" fill="#17464a" stroke="#17464a"/>
-<text x="906" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#fff" text-anchor="start">04 · HTML response</text>
-<text x="906" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Send 303 to build detail</text>
-<text x="906" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">GET re-reads owned data</text>
-<text x="906" y="226" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Jinja renders the saved build</text>
-<path d="M284 194 H323" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M567 194 H606" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M850 194 H889" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="40" y="332" font-family="system-ui,sans-serif" font-size="18" font-weight="650" fill="#172f34" text-anchor="start">Deployment: HTTPS browser → PythonAnywhere WSGI worker → a2wsgi → FastAPI → SQLite</text>
-<text x="40" y="362" font-family="system-ui,sans-serif" font-size="16" font-weight="450" fill="#172f34" text-anchor="start">Refresh repeats the GET after saving. Build access is scoped to the current user’s ID.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="404" viewBox="0 0 1240 404" role="img" aria-labelledby="title">
+  <title id="title">Browser, FastAPI and SQLite request and response path</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2449d8"/></marker></defs>
+  <rect x="20" y="33" width="263" height="170" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M21 88 H282 V41 Q282 34 275 34 H28 Q21 34 21 41 Z" fill="#eaf0fb"/>
+  <text x="37" y="69" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Browser</text>
+  <text x="37" y="116" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">HTML form or Fetch</text>
+  <text x="37" y="150" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Session cookie</text>
+  <text x="37" y="184" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">CSRF token on writes</text>
+  <rect x="434" y="33" width="321" height="170" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M435 88 H754 V41 Q754 34 747 34 H442 Q435 34 435 41 Z" fill="#eaf0fb"/>
+  <text x="451" y="69" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">FastAPI</text>
+  <text x="451" y="116" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Resolve the session</text>
+  <text x="451" y="150" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Check role or ownership</text>
+  <text x="451" y="184" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Validate input and CSRF</text>
+  <rect x="925" y="33" width="291" height="170" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M926 88 H1215 V41 Q1215 34 1208 34 H933 Q926 34 926 41 Z" fill="#eaf0fb"/>
+  <text x="942" y="69" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">SQLite</text>
+  <text x="942" y="116" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Read session and owner</text>
+  <text x="942" y="150" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Bind query values</text>
+  <text x="942" y="184" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Commit allowed writes</text>
+  <polyline points="283,117 434,117" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="358" y="101" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">HTTP</text>
+  <polyline points="755,116 925,116" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="839" y="100" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">SQL</text>
+  <polyline points="925,160 755,160" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="840" y="195" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="middle">Rows</text>
+  <polyline points="594,203 594,262" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="20" y="262" width="1196" height="116" rx="7" fill="#eaf0fb" stroke="#9aa9be" stroke-width="2"/>
+  <text x="42" y="304" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Response</text>
+  <text x="42" y="339" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start">A successful write gets a 303 redirect. A subsequent GET renders Jinja HTML.</text>
+  <text x="42" y="370" fill="#42546a" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Catalogue search fetches the same GET results. CSV export returns a file.</text>
 </svg>

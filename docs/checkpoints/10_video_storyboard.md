@@ -1,16 +1,19 @@
 # Demonstration video storyboard
 
-Record a Chromium browser window at 1280 × 720 or 1920 × 1080 with the cursor visible. Use a disposable local database and the seeded student account. Start on the home page and keep any password manager, notifications and personal tabs out of frame. Use brief cuts between actions to keep the total below three minutes. The included demonstration uses browser recording and an English synthesized voice.
+The revised demonstration uses the local release candidate and a disposable SQLite database. The browser was captured at 1920 × 980, with a separate caption strip in the 1920 × 1080 export. The English narration was newly synthesized with Microsoft’s Andrew multilingual neural voice. No production credentials or data appear in the recording.
 
-| Target time | Picture and action | Narration |
+| Time | Picture and action | Narration |
 |---|---|---|
-| 0:00–0:12 | Open the home page. Hold on the seven-slot example | “PC Build Planner is a Vilnius University project for first-time desktop PC builders. It uses real component models and demonstration prices to help estimate the cost of a build.” |
-| 0:12–0:28 | Log in and enter **PW2 video build**, budget **800**. Submit | “A student account keeps builds private. I will create a disposable build with an eight-hundred-euro budget and choose a processor, motherboard and memory.” |
-| 0:28–0:52 | Fill CPU, motherboard and RAM. Use AMD Ryzen 5 7600, MSI PRO B650M-A WIFI and the Kingston 16 GB DDR5 kit. Hold on summary | “The three parts cost three hundred and seventy-five euros, leaving four hundred and twenty-five. The summary confirms that the processor socket and memory type match the motherboard.” |
-| 0:52–1:10 | Click Change under processor and search **LGA1700** | “Searching for LGA seventeen hundred within processors filters the related catalogue by category and socket. The results update without a page reload.” |
-| 1:10–1:27 | Replace with Intel Core i5-14400F. Hold on mismatch | “Replacing the Ryzen with this Intel processor gives a socket mismatch. The message names both sockets. The planner checks socket and memory type.” |
-| 1:27–1:51 | Restore Ryzen, set budget to **750**, open the parts sheet and click **Export CSV** | “After restoring the Ryzen, I change the budget to seven hundred and fifty euros. The parts sheet includes quantities, prices and compatibility. The same build can be downloaded as a CSV.” |
-| 1:51–2:04 | In the address bar, open the local **/components/new** path as the student | “This account cannot open catalogue maintenance. Administrators can edit parts and import validated CSV files. The server checks the role on every administrative action.” |
-| 2:04–2:25 | Return to the disposable build, click Delete build, confirm and then log out | “Deleting a build asks for confirmation. SQLite removes its build items while leaving shared catalogue parts in place. The disposable build is gone, and logout ends the session. This demonstration ran on a local release candidate.” |
+| 0:00–0:12 | Clean public homepage and seven-slot example | “PC Build Planner helps first-time builders choose desktop parts, estimate the cost and check basic compatibility.” |
+| 0:12–0:28 | Sign in as a student. Enter **Campus PC** and budget **800**. Submit | “I’ll sign in as a student and start a private build. I’ll name it Campus PC and set a budget of €800.” |
+| 0:28–0:50 | Choose the AMD Ryzen 5 7600, MSI PRO B650M-A WIFI and the Kingston 16 GB DDR5 kit | “I’ll fill the first three slots. First, an AMD Ryzen 5 7600. Then the MSI PRO B650M-A WiFi motherboard, followed by a 16 GB Kingston DDR5 kit.” |
+| 0:50–1:05 | Pause on the summary showing the total, budget and two matching checks | “The three prices are €190, €130 and €55. That comes to €375, with €425 left. Both checks match the motherboard.” |
+| 1:05–1:22 | Choose **Change** on the CPU slot. Enter **LGA1700**, search and show both results | “The CPU category is already selected. Searching for LGA1700 narrows the parts to processors with that socket. The results update in place.” |
+| 1:22–1:38 | Replace with Intel Core i5-14400F. Hold on the named socket mismatch | “Replacing the Ryzen with the Intel Core i5-14400F brings up a socket mismatch. The message shows the Intel socket and the motherboard’s AM5 socket.” |
+| 1:38–1:52 | Restore the Ryzen and open **Print parts sheet** | “I’ll restore the Ryzen and open the parts sheet. The original total and the two matching checks are back.” |
+| 1:52–2:06 | Show browser print layout with the navigation and controls hidden | “The print layout keeps the itemized prices, totals and compatibility results. The navigation and controls disappear from the printed page.” |
+| 2:06–2:21 | Click **Export CSV**, then show the actual downloaded rows, total and budget | “Export CSV downloads the same build. Here are the three line items, the €375 total and the €800 budget from the downloaded file.” |
+| 2:21–2:34 | Open `/components/new` directly as the signed-in student and show the 403 response | “I’m still a student. Opening the component creation page directly is refused. The server requires the administrator role for catalogue changes.” |
+| 2:34–2:47 | Log out, reopen the report and show the 401 response, then return to the homepage | “After logout, the report asks for a new sign-in. This demo used a local copy with disposable data.” |
 
-Play the exported MP4 from beginning to end. Check that captions and narration match the action, the two checks and budget remain readable, the CSV click is visible, and the final duration is below 3:00. If recorded again by a student, keep the same narration or explain the same evidence in their own words.
+For a classroom rerun, use the same sample values and pause on the result of each action. Use the browser’s native Print command for physical printing. If screen recording omits the print dialog, show the print layout and identify it as such.

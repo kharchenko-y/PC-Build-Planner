@@ -42,6 +42,7 @@ The `@page` margin descriptor is documented in [MDN's CSS at-rule reference](htt
 ## Screenshots and release status
 
 - [Builder with €375 total](evidence/builder.png)
+- [Homepage captured in a fresh tab without active keyboard focus](evidence/home-clean.png)
 - [Asynchronous category and text search](evidence/search.png)
 - [Named CPU socket mismatch](evidence/mismatch.png)
 - [Mobile layout at 390 CSS pixels](evidence/mobile.png)
@@ -50,4 +51,6 @@ The `@page` margin descriptor is documented in [MDN's CSS at-rule reference](htt
 
 The public PythonAnywhere landing page returned HTTP 200 on 7 December and referenced `/static/styles.css` and `/static/actions.js` without version hashes. The candidate runs locally. Production cutover, authenticated hosted checks and production logs are pending. The [cutover and rollback runbook](../../deploy/FINAL_RELEASE.md) preserves the live database and existing accounts. The assignment accepts a working localhost setup.
 
-The team reports that arrangements for two missed updates were discussed with the lecturer. Record the exact assessment outcome and topic/stack decisions when confirmed. The technical scope does not include full system accessibility certification or power, cooling, firmware and physical fit compatibility checks.
+The revisions to the report, slides and video use the same application implementation. The updated [site map](visuals/site-map.svg), [ER diagram](visuals/er-diagram.svg) and [request flow](visuals/request-flow.svg) match the release routes and describe session and ownership reads before protected writes. The revised video records the browser print layout, the actual CSV download, a student write restriction and the report restriction after logout. See the [revised storyboard](10_video_storyboard.md).
+
+The team reports that arrangements for two missed updates were discussed with the lecturer. Record the exact assessment outcome and topic/stack decisions when confirmed. The classroom release lacks application-level login and registration rate limiting and automated account recovery. Compatibility remains limited to processor socket and memory type.
