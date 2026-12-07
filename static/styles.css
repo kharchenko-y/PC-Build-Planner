@@ -57,6 +57,8 @@ ul { padding-left: 1.125rem; }
 .container { width: min(var(--page), 100% - 2rem); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--signal-ink); outline-offset: 2px; }
+[data-print][hidden],
+[data-print]:not([hidden]) ~ .print-fallback { display: none; }
 .skip-link { position: absolute; left: 1rem; top: 0.5rem; z-index: 20; transform: translateY(-200%); background: var(--ink); color: #fff; padding: 0.5rem 0.875rem; border-radius: var(--r); font-weight: 600; }
 .skip-link:focus { transform: none; }
 

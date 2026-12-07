@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 import pytest
 from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
-from db import init_database
+from db import connection, init_database
 from app import app
 
 
@@ -41,6 +41,96 @@ def new_build(client, title="Office PC"):
     result = client.post("/builds/new", data={"title": title, "budget": "850", "csrf": csrf(client, "/builds/new")}, follow_redirects=False)
     assert result.status_code == 303
     return int(result.headers["location"].split("/")[-1])
+
+
+def test_registration_creates_only_student_and_supports_login(client):
+    password = "a local test passphrase"
+    fields = {"username": "demo-candidate", "password": password, "confirmation": password,
+              "csrf": csrf(client, "/register"), "role": "admin"}
+    response = client.post("/register", data=fields, follow_redirects=False)
+    assert response.status_code == 303 and response.headers["location"] == "/login"
+    assert "Account created" in client.get("/login").text
+    with connection() as db:
+        user = db.execute("SELECT role, password_hash FROM users WHERE username = ?", (fields["username"],)).fetchone()
+    assert user["role"] == "student"
+    assert user["password_hash"].startswith("$argon2id$")
+    fields["csrf"] = csrf(client, "/login")
+    assert client.post("/login", data=fields, follow_redirects=False).status_code == 303
+    assert client.get("/components/new").status_code == 403
+
+
+def test_registration_rejects_bad_fields_duplicate_and_invalid_csrf(client):
+    password = "a local test passphrase"
+    fields = {"username": "demo-candidate", "password": password, "confirmation": password,
+              "csrf": csrf(client, "/register")}
+    cases = (
+        ({"username": ""}, 422, "username"),
+        ({"username": "x" * 33}, 422, "username"),
+        ({"password": "x" * 129}, 422, "password"),
+        ({"confirmation": "different"}, 422, "confirmation"),
+        ({"username": "classroom-admin"}, 409, "username"),
+        ({"csrf": "wrong"}, 403, None),
+    )
+    for changed, status, field in cases:
+        response = client.post("/register", data={**fields, **changed}, follow_redirects=False)
+        assert response.status_code == status
+        if field:
+            page = BeautifulSoup(response.text, "html.parser")
+            assert page.select_one(f"#{field}")["aria-invalid"] == "true"
+            assert page.select_one("#register-error")["role"] == "alert"
+            assert page.select_one("#password").get("value") is None
+    assert client.post("/register", data=fields, follow_redirects=False).status_code == 303
+    assert client.post("/register", data=fields, follow_redirects=False).status_code == 409
+    with connection() as db:
+        assert db.execute("SELECT count(*) FROM users").fetchone()[0] == 3
+
+
+def test_existing_password_is_upgraded_on_successful_login(client):
+    salt = bytes(range(16))
+    password = "previous classroom passphrase"
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 310000)
+    old_hash = f"{salt.hex()}:{digest.hex()}"
+    with connection() as db:
+        user_id = db.execute("INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
+                             ("old-user", old_hash, "student")).lastrowid
+        db.execute("INSERT INTO builds (user_id, title) VALUES (?, ?)", (user_id, "Previous build"))
+    fields = {"username": "old-user", "password": password, "csrf": csrf(client, "/login")}
+    result = client.post("/login", data={**fields, "password": "incorrect"})
+    assert "Incorrect username or password" in result.text
+    with connection() as db:
+        assert db.execute("SELECT password_hash FROM users WHERE id = ?", (user_id,)).fetchone()[0] == old_hash
+    assert client.post("/login", data=fields, follow_redirects=False).status_code == 303
+    assert "Previous build" in client.get("/").text
+    with connection() as db:
+        assert db.execute("SELECT password_hash FROM users WHERE id = ?", (user_id,)).fetchone()[0].startswith("$argon2id$")
+
+
+def test_quick_budget_preserves_the_latest_title(client):
+    login(client)
+    build = f"/builds/{new_build(client)}"
+    token = csrf(client, build)
+    assert client.post(build + "/edit", data={"title": "New title", "csrf": token},
+                       follow_redirects=False).status_code == 303
+    response = client.post(build + "/budget", data={"budget": "750", "title": "Office PC", "csrf": token},
+                           follow_redirects=False)
+    assert response.status_code == 303
+    detail = client.get(build).text
+    assert "New title" in detail and "€750.00" in detail
+    invalid = client.post(build + "/budget", data={"budget": "", "csrf": token})
+    assert "Budget must be a valid amount" in invalid.text
+    assert BeautifulSoup(invalid.text, "html.parser").select_one("form.form")["action"] == build + "/edit"
+
+
+def test_unexpected_error_uses_friendly_page(client, monkeypatch):
+    def broken_connection():
+        raise RuntimeError("internal detail")
+
+    monkeypatch.setattr("app.connection", broken_connection)
+    with TestClient(app, raise_server_exceptions=False) as failing_client:
+        response = failing_client.post("/logout", data={"csrf": csrf(failing_client, "/login")})
+        assert response.status_code == 500
+        assert "could not complete this request" in response.text
+        assert "internal detail" not in response.text
 
 
 def test_login_and_create_build_with_components(client):

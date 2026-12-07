@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Create a student account | PC Build Planner{% endblock %}
+{% block content %}
+<div class="login">
+  <div class="sheet sheet-pad">
+    <h1>Create a student account</h1>
+    {% if error %}<div class="notice notice-error" role="alert" id="register-error"><p>{{ error }}</p></div>{% endif %}
+    <form class="form" method="post" action="/register">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" value="{{ username }}" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-hint{% if field == 'username' %} register-error{% endif %}"{% if field == 'username' %} aria-invalid="true"{% endif %}>
+        <p class="hint" id="username-hint">Use 3 to 32 lowercase letters, digits, hyphens or underscores. Start with a letter or digit.</p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="password-hint{% if field == 'password' %} register-error{% endif %}"{% if field == 'password' %} aria-invalid="true"{% endif %}>
+        <p class="hint" id="password-hint">Use 15 to 128 characters. A passphrase is fine.</p>
+      </div>
+      <div class="field">
+        <label for="confirmation">Confirm password</label>
+        <input id="confirmation" name="confirmation" type="password" required maxlength="128" autocomplete="new-password"{% if field == 'confirmation' %} aria-invalid="true" aria-describedby="register-error"{% endif %}>
+      </div>
+      <button class="btn-block" type="submit">Create account</button>
+      <a href="/login">Already have an account? Log in</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

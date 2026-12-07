@@ -115,9 +115,8 @@
     <p class="plate-progress">{{ s.chosen|length }} of 7 parts chosen</p>
     <details class="budget-edit">
       <summary>Change budget</summary>
-      <form method="post" action="/builds/{{ build.id }}/edit">
+      <form method="post" action="/builds/{{ build.id }}/budget">
         <input type="hidden" name="csrf" value="{{ csrf }}">
-        <input type="hidden" name="title" value="{{ build.title }}">
         <label class="visually-hidden" for="plate-budget">New budget in euros</label>
         <div class="affix"><span aria-hidden="true">€</span><input id="plate-budget" name="budget" type="number" min="0" max="100000" step="0.01" value="{{ '%d.%02d'|format(budget // 100, budget % 100) }}" inputmode="decimal" required></div>
         <button class="btn-sm" type="submit">Save</button>

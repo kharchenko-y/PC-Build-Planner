@@ -19,8 +19,9 @@
       </div>
       <button class="btn-ghost" type="submit">Show</button>
     </form>
-    <button type="button" data-print>Print</button>
+    <button type="button" data-print hidden>Print</button>
     <a class="btn btn-ghost" href="/report.csv{{ '?build=' ~ selected if selected }}" download>Export CSV</a>
+    <p class="print-fallback">Use your browser’s Print command to print the parts sheet.</p>
   </div>
 </div>
 
