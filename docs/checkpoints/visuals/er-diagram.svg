@@ -29,7 +29,7 @@
 <text x="62" y="465" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">categories</text>
 <text x="62" y="501" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
 <text x="62" y="525" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">UK name TEXT</text>
-<rect x="445" y="440" width="310" height="199" rx="12" fill="#fff" stroke="#b6cfcb"/>
+<rect x="445" y="440" width="310" height="223" rx="12" fill="#fff" stroke="#b6cfcb"/>
 <rect x="445" y="440" width="310" height="37" rx="10" fill="#17464a" stroke="none"/>
 <text x="459" y="465" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">components</text>
 <text x="459" y="501" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
@@ -38,6 +38,7 @@
 <text x="459" y="573" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">price_cents INTEGER ≥ 0</text>
 <text x="459" y="597" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">socket TEXT (optional)</text>
 <text x="459" y="621" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">ram_type TEXT (optional)</text>
+<text x="459" y="645" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">specs TEXT (default empty)</text>
 <rect x="842" y="440" width="310" height="175" rx="12" fill="#fff" stroke="#b6cfcb"/>
 <rect x="842" y="440" width="310" height="37" rx="10" fill="#17464a" stroke="none"/>
 <text x="856" y="465" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">build_items</text>
