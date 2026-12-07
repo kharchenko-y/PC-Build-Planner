@@ -1,44 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 565" role="img" aria-label="Site map">
-<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L11 6 L0 11" fill="none" stroke="#087a73" stroke-width="1.8"/></marker></defs>
-<rect width="1200" height="565" rx="26" fill="#f0f5f4"/>
-<text x="42" y="49" font-family="system-ui,sans-serif" font-size="32" font-weight="750" fill="#172f34" text-anchor="start">Site map</text>
-<text x="42" y="79" font-family="system-ui,sans-serif" font-size="17" font-weight="450" fill="#3d5656" text-anchor="start">Public overview, signed-in workflows and admin catalogue controls</text>
-<rect x="47" y="129" width="245" height="94" rx="12" fill="#17464a" stroke="#17464a"/>
-<text x="64" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#fff" text-anchor="start">Public</text>
-<text x="64" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Overview  /</text>
-<text x="64" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Log in  /login</text>
-<rect x="373" y="129" width="355" height="94" rx="12" fill="#17464a" stroke="#17464a"/>
-<text x="390" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#fff" text-anchor="start">My builds</text>
-<text x="390" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Signed-in home  /</text>
-<text x="390" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Cards or List preference</text>
-<rect x="856" y="129" width="297" height="94" rx="12" fill="#17464a" stroke="#17464a"/>
-<text x="873" y="157" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#fff" text-anchor="start">Catalogue</text>
-<text x="873" y="182" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Components  /components</text>
-<text x="873" y="204" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#d5eeeb" text-anchor="start">Name + category search</text>
-<rect x="47" y="331" width="245" height="101" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<text x="64" y="359" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#172f34" text-anchor="start">Report</text>
-<text x="64" y="384" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">/report · print summary</text>
-<text x="64" y="406" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">/report.csv · export</text>
-<rect x="332" y="331" width="258" height="123" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<text x="349" y="359" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#172f34" text-anchor="start">Create and open</text>
-<text x="349" y="384" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">/builds/new</text>
-<text x="349" y="406" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">/builds/{id} · owner only</text>
-<text x="349" y="428" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Add, update or remove parts</text>
-<rect x="617" y="331" width="217" height="123" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<text x="634" y="359" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#172f34" text-anchor="start">Edit and delete</text>
-<text x="634" y="384" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Rename or re-budget</text>
-<text x="634" y="406" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Confirm deletion</text>
-<text x="634" y="428" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Build owner only</text>
-<rect x="856" y="331" width="297" height="123" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<text x="873" y="359" font-family="system-ui,sans-serif" font-size="19" font-weight="710" fill="#172f34" text-anchor="start">Admin catalogue</text>
-<text x="873" y="384" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Add and edit part</text>
-<text x="873" y="406" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Confirm unused-part delete</text>
-<text x="873" y="428" font-family="system-ui,sans-serif" font-size="15" font-weight="450" fill="#3d5656" text-anchor="start">Import CSV</text>
-<path d="M292 175 H373" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M728 175 H856" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M519 223 V282 H169 V331" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M519 282 H462 V331" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M590 386 H617" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<path d="M1005 223 V331" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="47" y="514" font-family="system-ui,sans-serif" font-size="17" font-weight="450" fill="#172f34" text-anchor="start">Login switches the home view. Catalogue and report remain accessible in the signed-in navigation.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="591" viewBox="0 0 1240 591" role="img" aria-labelledby="title">
+  <title id="title">Site map from public pages to signed-in, owner and administrator functions</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2449d8"/></marker></defs>
+  <rect x="24" y="126" width="327" height="188" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M25 181 H350 V134 Q350 127 343 127 H32 Q25 127 25 134 Z" fill="#eaf0fb"/>
+  <text x="41" y="162" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Public</text>
+  <text x="41" y="209" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Home /</text>
+  <text x="41" y="249" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Sign in /login</text>
+  <text x="41" y="289" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Register /register</text>
+  <rect x="442" y="126" width="347" height="212" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M443 181 H788 V134 Q788 127 781 127 H450 Q443 127 443 134 Z" fill="#eaf0fb"/>
+  <text x="459" y="162" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Signed in</text>
+  <text x="459" y="209" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Dashboard and My builds /</text>
+  <text x="459" y="245" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Catalogue /components</text>
+  <text x="459" y="281" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Reports /report</text>
+  <text x="459" y="317" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Cards or List preference</text>
+  <rect x="888" y="126" width="325" height="188" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M889 181 H1212 V134 Q1212 127 1205 127 H896 Q889 127 889 134 Z" fill="#eaf0fb"/>
+  <text x="905" y="162" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Administrator</text>
+  <text x="905" y="209" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Catalogue maintenance</text>
+  <text x="905" y="249" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Add, edit and delete</text>
+  <text x="905" y="289" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Import components by CSV</text>
+  <rect x="442" y="395" width="347" height="173" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M443 450 H788 V403 Q788 396 781 396 H450 Q443 396 443 403 Z" fill="#eaf0fb"/>
+  <text x="459" y="431" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Build owner</text>
+  <text x="459" y="478" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Edit, delete and manage parts</text>
+  <text x="459" y="513" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Set budget and check fit</text>
+  <text x="459" y="548" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Print or export own report</text>
+  <polyline points="351,222 442,222" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <polyline points="789,222 888,222" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <polyline points="615,338 615,395" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="396" y="200" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Login</text>
+  <text x="836" y="200" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Role</text>
+  <text x="632" y="370" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">Ownership</text>
+  <text x="24" y="67" fill="#42546a" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start">Registration creates a student account. Login opens the dashboard.</text>
+  <text x="888" y="415" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Administrator access</text>
+  <text x="888" y="450" fill="#42546a" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Catalogue writes require the role.</text>
+  <text x="888" y="482" fill="#42546a" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Builds still have individual owners.</text>
 </svg>

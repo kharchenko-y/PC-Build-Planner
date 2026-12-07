@@ -16,8 +16,8 @@
 
 | Contributor | Confirmed evidence |
 |---|---|
-| Yaroslav Kharchenko | GitHub repository under his account, published PythonAnywhere site under his hosting account and student-session sign-in for the 23 November live recheck. These records do not establish personal authorship of application code. |
-| Second student | Planned presenter for 24 November. Individual implementation, test and review evidence has yet to be supplied. |
+| Yaroslav Kharchenko | Reports coordinating development, reviewing changes, managing GitHub and deploying to PythonAnywhere with substantial AI assistance. [Repository](https://github.com/kharchenko-y/PC-Build-Planner) and [classroom site](https://yarslv.pythonanywhere.com/). Additional individual analysis, implementation, testing and documentation evidence for student confirmation. |
+| Yurii Bat | Presented intermediate checkpoints, according to the team. The repository records a README edit in `91d3002`. Additional individual analysis, implementation, testing and documentation evidence for student confirmation. |
 | AI assistance | Supplied prototype and subsequent development/documentation, Claude interface redesign (see [redesign notes](07_interface_redesign.md)) and builder redesign (see [builder notes](08_builder_redesign.md)), and Codex checkpoint research, documentation, verification and compilation. Reference actual revisions and named test records. |
 
-Record future contributions with date, member, action and commit/PR/test link. The two missed updates are recorded as missed. The checkpoints are pending presentation and lecturer assessment.
+Record each additional contribution with date, member, action and a commit, pull request or test link. The team reports discussing arrangements for two missed updates with the lecturer. Record the lecturer's exact assessment and make-up decision when confirmed.

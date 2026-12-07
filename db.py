@@ -4,13 +4,16 @@ import hashlib
 import hmac
 import os
 from pathlib import Path
-import secrets
 import sqlite3
+
+from pwdlib import PasswordHash
+from pwdlib.exceptions import UnknownHashError
 
 from catalogue import INSERT_COMPONENT, csv_rows
 from config import LOCAL_PASSWORD, PRODUCTION
 
 HERE = Path(__file__).resolve().parent
+PASSWORD_HASH = PasswordHash.recommended()
 
 
 @contextmanager
@@ -27,12 +30,16 @@ def connection():
 
 
 def make_password_hash(password):
-    salt = secrets.token_bytes(16)
-    hashed = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 310000)
-    return salt.hex() + ":" + hashed.hex()
+    return PASSWORD_HASH.hash(password)
 
 
 def verify_password(password, stored):
+    if stored.startswith("$"):
+        try:
+            return PASSWORD_HASH.verify(password, stored)
+        except UnknownHashError:
+            return False
+    # Existing deployments store PBKDF2 hashes. Successful login upgrades them.
     try:
         salt_hex, hash_hex = stored.split(":", 1)
         attempt = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt_hex), 310000)

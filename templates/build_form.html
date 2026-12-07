@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% block title %}{{ heading }} | PC Build Planner{% endblock %}
 {% block content %}
-{%- set editing = request.url.path.endswith('/edit') -%}
-{%- set back = request.url.path[:-5] if editing else '/' -%}
+{%- set editing = request.url.path.endswith(('/edit', '/budget')) -%}
+{%- set back = request.url.path.rsplit('/', 1)[0] if editing else '/' -%}
 {%- set title_error = error and error.startswith('Title') -%}
 {%- set budget_error = error and error.startswith('Budget') -%}
 <div class="narrow">
@@ -13,7 +13,7 @@
     <h1>{{ heading }}</h1>
     <p class="lede muted">{% if editing %}Change the name or the budget. The chosen parts stay as they are.{% else %}Name the build and set a budget. Next you fill the part slots.{% endif %}</p>
     {% if error %}<div class="notice notice-error" role="alert" id="form-error"><p>{{ error }}</p></div>{% endif %}
-    <form method="post" class="form">
+    <form method="post" action="{{ back ~ '/edit' if editing else '/builds/new' }}" class="form">
       <input type="hidden" name="csrf" value="{{ csrf }}">
       <div class="field">
         <label for="title">Build name</label>

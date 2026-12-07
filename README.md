@@ -1,6 +1,8 @@
 # PC Build Planner
 
-a Vilnius University Practical Work II application for planning desktop PCs part by part. A build has seven slots (processor, motherboard, memory, graphics card, storage, power supply, case) filled from a catalogue of real components. The planner keeps the total against a budget and checks CPU socket and memory type against the motherboard. Catalogue prices are demonstration values.
+A Vilnius University Practical Work II application for planning desktop PCs part by part. A build has seven slots (processor, motherboard, memory, graphics card, storage, power supply, case) filled from a catalogue of real components. The planner keeps the total against a budget and checks CPU socket and memory type against the motherboard. Catalogue prices are demonstration values.
+
+**Team:** Yaroslav Kharchenko and Yurii Bat, 2026. Yaroslav coordinated development, reviewed changes, managed GitHub and deployed the classroom site with substantial AI assistance. Yurii presented the intermediate checkpoints. Confirmed and pending individual contributions are recorded in [the contribution log](docs/05_backlog.md). [Contact the team](mailto:yaroslav.kharchenko@knf.stud.vu.lt).
 
 ![Build editor with seven part slots and the summary panel](docs/screenshots/builder.png)
 
@@ -9,16 +11,16 @@ a Vilnius University Practical Work II application for planning desktop PCs part
 Use Python 3.11 or newer. From the extracted project directory in PowerShell:
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe setup_db.py
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Running `setup_db.py` again upgrades an older local database without losing builds.
+On Windows, use `py -m venv .venv` if your Python installation uses the launcher. On macOS or Linux, use `python3 -m venv .venv` and replace `.\.venv\Scripts\python.exe` with `.venv/bin/python` in the remaining commands. Running `setup_db.py` again upgrades an older local database without losing builds.
 
-Open http://127.0.0.1:8000. The local seed accounts are `student` and `admin`, both with password `demo12345`. In production, the bootstrap command creates separate accounts with random passwords; the application rejects a database containing the original default accounts during initialization.
+Open http://127.0.0.1:8000. Choose **Create a student account**, or use the local seed accounts `student` and `admin` with password `demo12345`. The uppercase/lowercase spelling of an existing username is significant. In production, the bootstrap command creates separate classroom accounts with random passwords. Production initialization rejects local demo passwords on the reserved local accounts.
 
 ## Features
 
@@ -43,24 +45,22 @@ Totals are calculated from current catalogue prices in integer cents. See [build
 | `templates/` and `static/` | English HTML, CSS, part drawings and browser interactions |
 | `tests/` | Python/SQLite checks and HTTP integration tests |
 
-SQL statements bind input values. Jinja escapes HTML text. Forms use CSRF tokens, logout invalidates the server-side session, and production cookies are Secure, HttpOnly and SameSite=Lax. Server-side login records expire after two hours. Build access is scoped to the owner, and catalogue writes require the admin role. Public use is intended for a small classroom demonstration with synthetic data. Accounts are provisioned by the operator; the lecturer must approve this workflow for the final submission.
+SQL statements bind input values. Jinja escapes HTML text. Forms use CSRF tokens, logout invalidates the server-side session, and production cookies are Secure, HttpOnly and SameSite=Lax. Server-side login records expire after two hours. Build access is scoped to the owner, and catalogue writes require the admin role. Self-registration always creates a student, and Argon2id protects new password hashes. Existing PBKDF2 hashes upgrade on the next successful login. Account recovery and account management are outside the classroom scope.
 
 ## Deployment
 
 Follow [the PythonAnywhere guide](deploy/README.md) for free HTTPS hosting using `a2wsgi` and persistent SQLite. Running `deploy/bootstrap.py` again after an update adds the `specs` column and replaces the placeholder parts with the real models in place, so saved builds keep their items. Keep credentials, runtime configuration and the database outside static directories and source control. The web app must run in production mode on the host.
 
-The [classroom deployment](https://yarslv.pythonanywhere.com/) was updated to the builder redesign on 24 November 2026. Before deployment, the test suite passed on PythonAnywhere (30 tests and 12 subtests; one TestClient deprecation warning). The public home page and login page were rechecked after deployment; protected catalogue, report and build URLs rejected unauthenticated requests. Sign in and open [the prepared €375 build](https://yarslv.pythonanywhere.com/builds/3). A full authenticated hosted walkthrough remains to be repeated.
-
-CSS and JavaScript URLs now include a content hash calculated at application startup, to avoid reusing stale assets after a deployment and worker reload. This follow-up change has been tested locally; it is not yet deployed.
+The [classroom deployment](https://yarslv.pythonanywhere.com/) served the public home page on 7 December 2026 with unversioned CSS and JavaScript URLs. The release candidate uses content-hashed URLs and is verified locally. See the [final deployment and rollback runbook](deploy/FINAL_RELEASE.md) and [Checkpoint 5 evidence](docs/checkpoints/09_testing_and_release.md).
 
 ## Test commands and materials
 
 - `python -m pytest -q` runs all tests with development dependencies installed.
 - `python -m unittest discover -s tests -p test_domain.py -v` runs Python/SQLite tests without external test dependencies.
-- [Requirements](docs/01_requirements.md), [design](docs/02_design.md), [backend evidence](docs/checkpoints/04_backend_evidence.md), [offline slides](docs/checkpoints/slides.html), [checkpoint script](docs/03_tomorrow_checkpoint.md), [learning guide in Russian](docs/04_learning_guide_RU.md), [test matrix](docs/06_test_matrix.md), [ER diagram](docs/er_diagram.mmd), [interface redesign notes](docs/07_interface_redesign.md), [redesign test results](docs/test_results_redesign_2026-11-23.txt) and [builder redesign notes](docs/08_builder_redesign.md).
+- [Requirements](docs/01_requirements.md), [design](docs/02_design.md), [ER diagram](docs/er_diagram.mmd), [backend evidence](docs/checkpoints/04_backend_evidence.md), [integrated application demo](docs/checkpoints/07_integrated_application.md), [Checkpoint 5 demo](docs/checkpoints/09_demo_script.md), [final verification record](docs/checkpoints/09_testing_and_release.md), and [video storyboard](docs/checkpoints/10_video_storyboard.md).
 
 ## Dependencies and attribution
 
-Python 3.11+, SQLite from Python, FastAPI, Uvicorn, Jinja2, python-multipart, itsdangerous and a2wsgi. Development dependencies are pytest, HTTPX and Beautiful Soup. Supported dependency ranges are listed in the requirements files. The HTML, CSS, part drawings, icons and diagrams are project materials. Part names and specifications in the seed catalogue come from the manufacturers' published data; prices are invented for the demonstration. The interface font is Fira Sans by The Mozilla Foundation and Telefonica S.A., under the SIL Open Font License 1.1. A Latin subset is served from `static/fonts/` with its licence in `static/fonts/OFL.txt`. No resources load from other sites.
+Python 3.11+, SQLite from Python, FastAPI, Uvicorn, Jinja2, python-multipart, itsdangerous, a2wsgi and pwdlib with Argon2. Development dependencies are pytest, HTTPX and Beautiful Soup. Supported ranges are in the requirements files. See [the final verification record](docs/checkpoints/09_testing_and_release.md) for tested versions. The HTML, CSS, part drawings, icons and diagrams are project materials. Part names and specifications in the seed catalogue come from manufacturer data, and prices are invented for the demonstration. The interface font is Fira Sans by The Mozilla Foundation and Telefonica S.A., under the SIL Open Font License 1.1. A Latin subset and its licence are in `static/fonts/`. No resources load from other sites.
 
-Material AI assistance was used for the initial prototype, code changes and documentation. The 23 November 2026 interface redesign and the 24 November builder redesign (catalogue data, routes, templates, styles and tests) were produced with Claude; see [the redesign notes](docs/07_interface_redesign.md) and [builder notes](docs/08_builder_redesign.md). Codex prepared the catch-up checkpoint documentation, diagrams, evidence, and presentation and ran verification against the actual app. The team must review, test and explain each submitted feature. The project registration must carry both students’ actual names. Record each person's completed contribution and corresponding commits in [the contribution log](docs/05_backlog.md). Add the approved team credit and contact email before final submission.
+Material AI assistance was used for the initial prototype, code changes and documentation. ChatGPT helped prepare checkpoint explanations and integration tests. Claude contributed to the [interface redesign](docs/07_interface_redesign.md) and [builder redesign](docs/08_builder_redesign.md). Codex helped review and implement the release changes, prepare and run tests, and produce and revise the documentation, report, presentation and demonstration materials. The revised video uses Microsoft neural English narration. Both students must review, reproduce and be able to explain each submitted feature. See the [contribution log](docs/05_backlog.md) for evidence and fields that require student confirmation.

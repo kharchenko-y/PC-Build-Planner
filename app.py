@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import io
+import re
 import time
 import secrets
 import sqlite3
@@ -20,7 +21,7 @@ from domain import (
     compatibility, compatibility_state, component_values, max_quantity, money_cents, part_fit, text_amount,
 )
 from config import PRODUCTION, ROOT, SESSION_SECONDS, SESSION_SECRET
-from db import connection, verify_password
+from db import connection, make_password_hash, verify_password
 
 app = FastAPI(title="PC Build Planner", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(
@@ -42,6 +43,8 @@ templates.env.globals.update(
     CATEGORY_ORDER=CATEGORY_ORDER, CATEGORY_LABELS=CATEGORY_LABELS, CHOOSE_LABELS=CHOOSE_LABELS,
     max_quantity=max_quantity,
 )
+RESERVED_USERNAMES = {"admin", "student", "classroom", "classroom-admin"}
+DUMMY_PASSWORD_HASH = make_password_hash(secrets.token_urlsafe(32))
 
 
 @app.middleware("http")
@@ -212,19 +215,25 @@ def build_view(request: Request, view: str = Form(...), csrf: str = Form(...)):
 
 @app.get("/login", response_class=HTMLResponse)
 def login_form(request: Request):
-    return page(request, "login.html", error=None)
+    return page(request, "login.html", error=None, username="")
 
 
 @app.post("/login")
 def login(request: Request, username: str = Form(...), password: str = Form(...), csrf: str = Form(...)):
     check_token(request, csrf)
     username = username.strip()
+    error = "Incorrect username or password."
     if not 1 <= len(username) <= 32 or not 1 <= len(password) <= 128:
-        return page(request, "login.html", error="Incorrect username or password.")
+        return page(request, "login.html", error=error, username=username[:32])
     with connection() as db:
         user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
-        if not user or not verify_password(password, user["password_hash"]):
-            return page(request, "login.html", error="Incorrect username or password.")
+        stored = user["password_hash"] if user else DUMMY_PASSWORD_HASH
+        if not verify_password(password, stored) or user is None:
+            return page(request, "login.html", error=error, username=username)
+        if not stored.startswith("$"):
+            new_hash = make_password_hash(password)
+            db.execute("UPDATE users SET password_hash = ? WHERE id = ? AND password_hash = ?",
+                       (new_hash, user["id"], stored))
         token = secrets.token_urlsafe(32)
         now = int(time.time())
         revoke_login(db, request)
@@ -237,6 +246,46 @@ def login(request: Request, username: str = Form(...), password: str = Form(...)
     request.session["login_token"] = token
     token_for(request)
     return redirect("/")
+
+
+def registration_page(request, username="", error=None, field=None, status=200):
+    response = page(request, "register.html", username=username, error=error, field=field)
+    response.status_code = status
+    return response
+
+
+@app.get("/register", response_class=HTMLResponse)
+def register_form(request: Request):
+    if user_from_request(request):
+        return redirect("/")
+    return registration_page(request)
+
+
+@app.post("/register")
+def register(request: Request, username: str = Form(""), password: str = Form(""),
+             confirmation: str = Form(""), csrf: str = Form(...)):
+    check_token(request, csrf)
+    if user_from_request(request):
+        return redirect("/")
+    username = username.strip()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,31}", username):
+        return registration_page(
+            request, username[:32], "Use 3 to 32 lowercase letters, digits, hyphens or underscores. "
+            "Start with a letter or digit.", "username", 422,
+        )
+    if not 15 <= len(password) <= 128:
+        return registration_page(request, username, "Use a password of 15 to 128 characters.", "password", 422)
+    if password != confirmation:
+        return registration_page(request, username, "Enter the same password again.", "confirmation", 422)
+    if username in RESERVED_USERNAMES:
+        return registration_page(request, username, "Choose another username.", "username", 409)
+    password_hash = make_password_hash(password)
+    with connection() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("SELECT 1 FROM users WHERE username = ? COLLATE NOCASE", (username,)).fetchone():
+            return registration_page(request, username, "Choose another username.", "username", 409)
+        db.execute("INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'student')", (username, password_hash))
+    return saved(request, "/login", "Account created. Log in with your new username and password.")
 
 
 @app.post("/logout")
@@ -387,10 +436,12 @@ def edit_build_form(request: Request, build_id: int):
 
 
 @app.post("/builds/{build_id}/edit")
-def edit_build(request: Request, build_id: int, title: str = Form(...), budget: str | None = Form(None), csrf: str = Form(...)):
+def edit_build(request: Request, build_id: int, title: str = Form(...),
+               budget: str | None = Form(None), csrf: str = Form(...)):
     user = require_user(request)
     check_token(request, csrf)
     with connection() as db:
+        db.execute("BEGIN IMMEDIATE")
         build = owned_build(db, build_id, user["id"])
         amount = text_amount(build["budget_cents"]) if budget is None else budget
         try:
@@ -399,6 +450,21 @@ def edit_build(request: Request, build_id: int, title: str = Form(...), budget: 
             return build_form(request, build, title, amount, str(error))
         db.execute("UPDATE builds SET title = ?, budget_cents = ? WHERE id = ? AND user_id = ?", (name, cents, build_id, user["id"]))
     return saved(request, f"/builds/{build_id}", "Build updated.")
+
+
+@app.post("/builds/{build_id}/budget")
+def edit_budget(request: Request, build_id: int, budget: str = Form(""), csrf: str = Form(...)):
+    user = require_user(request)
+    check_token(request, csrf)
+    with connection() as db:
+        db.execute("BEGIN IMMEDIATE")
+        build = owned_build(db, build_id, user["id"])
+        try:
+            cents = money_cents(budget)
+        except ValueError as error:
+            return build_form(request, build, budget=budget, error=f"Budget must be a valid amount. {error}")
+        db.execute("UPDATE builds SET budget_cents = ? WHERE id = ? AND user_id = ?", (cents, build_id, user["id"]))
+    return saved(request, f"/builds/{build_id}#summary", "Budget updated.")
 
 
 @app.get("/builds/{build_id}/delete", response_class=HTMLResponse)
@@ -665,3 +731,11 @@ async def invalid_form(request: Request, exc: RequestValidationError):
     return await friendly_error(request, HTTPException(
         status_code=422, detail="Check the form fields and try again.",
     ))
+
+
+@app.exception_handler(500)
+async def server_error(request: Request, exc: Exception):
+    return templates.TemplateResponse(request, "error.html", {
+        "user": None, "path": request.url.path,
+        "error": "The planner could not complete this request. Try again in a moment.",
+    }, status_code=500, headers={"Cache-Control": "no-store"})

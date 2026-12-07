@@ -1,5 +1,7 @@
 # Checkpoint 5 — release checklist
 
+See the [7 December release verification](09_testing_and_release.md) and [demonstration script](09_demo_script.md) for completed evidence. This file records the earlier checklist.
+
 Start with the integrated application. No further redesign is planned.
 
 - [ ] Repeat the authenticated hosted build, replacement, search, report and CSV workflow with a disposable build.

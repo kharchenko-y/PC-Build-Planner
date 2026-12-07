@@ -1,61 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 747" role="img" aria-label="Entity–relationship diagram">
-<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L11 6 L0 11" fill="none" stroke="#087a73" stroke-width="1.8"/></marker></defs>
-<rect width="1200" height="747" rx="26" fill="#f0f5f4"/>
-<text x="42" y="49" font-family="system-ui,sans-serif" font-size="32" font-weight="750" fill="#172f34" text-anchor="start">Entity–relationship diagram</text>
-<text x="42" y="79" font-family="system-ui,sans-serif" font-size="17" font-weight="450" fill="#3d5656" text-anchor="start">SQLite schema · Every shown child FK is required · 1 → 0..* at each relationship</text>
-<rect x="48" y="130" width="310" height="151" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<rect x="48" y="130" width="310" height="37" rx="10" fill="#dceae8" stroke="none"/>
-<text x="62" y="155" font-family="monospace" font-size="19" font-weight="700" fill="#172f34" text-anchor="start">users</text>
-<text x="62" y="191" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
-<text x="62" y="215" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">UK username TEXT</text>
-<text x="62" y="239" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">password_hash TEXT</text>
-<text x="62" y="263" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">role TEXT  student | admin</text>
-<rect x="445" y="130" width="310" height="175" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<rect x="445" y="130" width="310" height="37" rx="10" fill="#17464a" stroke="none"/>
-<text x="459" y="155" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">builds</text>
-<text x="459" y="191" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
-<text x="459" y="215" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">FK user_id INTEGER</text>
-<text x="459" y="239" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">title TEXT</text>
-<text x="459" y="263" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">budget_cents INTEGER ≥ 0</text>
-<text x="459" y="287" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">created_at TEXT</text>
-<rect x="842" y="130" width="310" height="127" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<rect x="842" y="130" width="310" height="37" rx="10" fill="#dceae8" stroke="none"/>
-<text x="856" y="155" font-family="monospace" font-size="19" font-weight="700" fill="#172f34" text-anchor="start">login_sessions</text>
-<text x="856" y="191" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK token_digest TEXT</text>
-<text x="856" y="215" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">FK user_id INTEGER</text>
-<text x="856" y="239" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">expires_at INTEGER</text>
-<rect x="48" y="440" width="310" height="103" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<rect x="48" y="440" width="310" height="37" rx="10" fill="#17464a" stroke="none"/>
-<text x="62" y="465" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">categories</text>
-<text x="62" y="501" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
-<text x="62" y="525" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">UK name TEXT</text>
-<rect x="445" y="440" width="310" height="199" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<rect x="445" y="440" width="310" height="37" rx="10" fill="#17464a" stroke="none"/>
-<text x="459" y="465" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">components</text>
-<text x="459" y="501" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
-<text x="459" y="525" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">FK category_id INTEGER</text>
-<text x="459" y="549" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">UK name TEXT</text>
-<text x="459" y="573" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">price_cents INTEGER ≥ 0</text>
-<text x="459" y="597" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">socket TEXT (optional)</text>
-<text x="459" y="621" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">ram_type TEXT (optional)</text>
-<rect x="842" y="440" width="310" height="175" rx="12" fill="#fff" stroke="#b6cfcb"/>
-<rect x="842" y="440" width="310" height="37" rx="10" fill="#17464a" stroke="none"/>
-<text x="856" y="465" font-family="monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">build_items</text>
-<text x="856" y="501" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">PK id INTEGER</text>
-<text x="856" y="525" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">FK build_id INTEGER</text>
-<text x="856" y="549" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">FK component_id INTEGER</text>
-<text x="856" y="573" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">quantity INTEGER 1–20</text>
-<text x="856" y="597" font-family="monospace" font-size="15" font-weight="450" fill="#172f34" text-anchor="start">UK (build_id, component_id)</text>
-<path d="M358 210 H445" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="401" y="197" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172f34" text-anchor="middle">1 → 0..*</text>
-<path d="M203 130 V106 H997 V130" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="600" y="103" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172f34" text-anchor="middle">1 → 0..* · session</text>
-<path d="M600 305 V371 H997 V440" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="798" y="358" font-family="system-ui,sans-serif" font-size="15" font-weight="650" fill="#172f34" text-anchor="middle">1 → 0..* · cascade</text>
-<path d="M358 517 H445" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="401" y="503" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172f34" text-anchor="middle">1 → 0..*</text>
-<path d="M755 517 H842" fill="none" stroke="#087a73" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="798" y="503" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172f34" text-anchor="middle">1 → 0..*</text>
-<text x="48" y="688" font-family="system-ui,sans-serif" font-size="17" font-weight="650" fill="#172f34" text-anchor="start">CASCADE · user → builds/sessions · build → items</text>
-<text x="48" y="715" font-family="system-ui,sans-serif" font-size="16" font-weight="450" fill="#172f34" text-anchor="start">RESTRICT · category → components · component → items     |     PK primary key · FK foreign key · UK unique</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="601" viewBox="0 0 1240 601" role="img" aria-labelledby="title">
+  <title id="title">SQLite entity relationship diagram with primary, foreign and unique keys</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2449d8"/></marker></defs>
+  <rect x="30" y="30" width="326" height="173" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M31 85 H355 V38 Q355 31 348 31 H38 Q31 31 31 38 Z" fill="#eaf0fb"/>
+  <text x="47" y="66" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">users</text>
+  <text x="47" y="113" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">PK id</text>
+  <text x="47" y="148" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">UQ username</text>
+  <text x="47" y="183" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">password_hash, role</text>
+  <rect x="457" y="30" width="326" height="173" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M458 85 H782 V38 Q782 31 775 31 H465 Q458 31 458 38 Z" fill="#eaf0fb"/>
+  <text x="474" y="66" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">builds</text>
+  <text x="474" y="113" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">PK id, FK user_id</text>
+  <text x="474" y="148" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">title, budget_cents</text>
+  <text x="474" y="183" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">created_at</text>
+  <rect x="882" y="30" width="326" height="173" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M883 85 H1207 V38 Q1207 31 1200 31 H890 Q883 31 883 38 Z" fill="#eaf0fb"/>
+  <text x="899" y="66" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">build_items</text>
+  <text x="899" y="113" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">PK id, FK build_id</text>
+  <text x="899" y="148" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">FK component_id, quantity</text>
+  <text x="899" y="183" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">UQ (build_id, component_id)</text>
+  <rect x="30" y="337" width="326" height="173" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M31 392 H355 V345 Q355 338 348 338 H38 Q31 338 31 345 Z" fill="#eaf0fb"/>
+  <text x="47" y="373" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">login_sessions</text>
+  <text x="47" y="420" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">PK token_digest</text>
+  <text x="47" y="455" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">FK user_id</text>
+  <text x="47" y="490" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">expires_at</text>
+  <rect x="457" y="337" width="326" height="138" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M458 392 H782 V345 Q782 338 775 338 H465 Q458 338 458 345 Z" fill="#eaf0fb"/>
+  <text x="474" y="373" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">categories</text>
+  <text x="474" y="420" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">PK id</text>
+  <text x="474" y="455" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">UQ name</text>
+  <rect x="882" y="337" width="326" height="173" rx="7" fill="white" stroke="#9aa9be" stroke-width="2"/>
+  <path d="M883 392 H1207 V345 Q1207 338 1200 338 H890 Q883 338 883 345 Z" fill="#eaf0fb"/>
+  <text x="899" y="373" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">components</text>
+  <text x="899" y="420" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">PK id, FK category_id</text>
+  <text x="899" y="455" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">name (UQ), price_cents</text>
+  <text x="899" y="490" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">socket, ram_type, specs</text>
+  <polyline points="356,115 457,115" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="367" y="101" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">1</text>
+  <text x="445" y="101" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end">0..*</text>
+  <polyline points="783,115 882,115" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="794" y="101" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">1</text>
+  <text x="870" y="101" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end">0..*</text>
+  <polyline points="783,418 882,418" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="794" y="404" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">1</text>
+  <text x="870" y="404" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end">0..*</text>
+  <polyline points="193,203 193,337" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="210" y="230" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">1</text>
+  <text x="210" y="324" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">0..*</text>
+  <polyline points="1045,337 1045,203" fill="none" stroke="#2449d8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1063" y="322" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">1</text>
+  <text x="1063" y="231" fill="#2449d8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">0..*</text>
+  <text x="30" y="573" fill="#42546a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">PK primary key      FK foreign key      UQ unique       0..* zero or many dependent rows</text>
 </svg>
