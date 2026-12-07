@@ -51,7 +51,7 @@ SQL statements bind input values. Jinja escapes HTML text. Forms use CSRF tokens
 
 Follow [the PythonAnywhere guide](deploy/README.md) for free HTTPS hosting using `a2wsgi` and persistent SQLite. Running `deploy/bootstrap.py` again after an update adds the `specs` column and replaces the placeholder parts with the real models in place, so saved builds keep their items. Keep credentials, runtime configuration and the database outside static directories and source control. The web app must run in production mode on the host.
 
-The [classroom deployment](https://yarslv.pythonanywhere.com/) served the public home page on 7 December 2026 with unversioned CSS and JavaScript URLs. The release candidate uses content-hashed URLs and is verified locally. See the [final deployment and rollback runbook](deploy/FINAL_RELEASE.md) and [Checkpoint 5 evidence](docs/checkpoints/09_testing_and_release.md).
+The [classroom deployment](https://yarslv.pythonanywhere.com/) was updated on 7 December 2026 to the application from merge commit `0c2ad49` (PR #4). PythonAnywhere Python 3.13 staging passed 39 tests and 12 subtests, with existing data preserved on a private database copy. The public home, login and new registration pages were confirmed after reload; an anonymous report request returned 401. The candidate uses content-hashed static URLs; their live response hashes, authenticated production workflows and host logs still require verification. See the [deployment and rollback runbook](deploy/FINAL_RELEASE.md) and [Checkpoint 5 evidence](docs/checkpoints/09_testing_and_release.md).
 
 ## Test commands and materials
 
