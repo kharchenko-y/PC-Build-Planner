@@ -2,7 +2,7 @@
 
 A Vilnius University Practical Work II application for planning desktop PCs part by part. A build has seven slots (processor, motherboard, memory, graphics card, storage, power supply, case) filled from a catalogue of real components. The planner keeps the total against a budget and checks CPU socket and memory type against the motherboard. Catalogue prices are demonstration values.
 
-**Team:** Yaroslav Kharchenko and Yurii Bat, 2026. Yaroslav coordinated development, reviewed changes, managed GitHub and deployed the classroom site with substantial AI assistance. Yurii presented the intermediate checkpoints. Confirmed and pending individual contributions are recorded in [the contribution log](docs/05_backlog.md). [Contact the team](mailto:yaroslav.kharchenko@knf.stud.vu.lt).
+**Team:** Yaroslav Kharchenko and Yurii Bat, 2026. Confirmed and pending individual contributions are recorded in [the contribution log](docs/05_backlog.md). [Contact the team](mailto:yaroslav.kharchenko@knf.stud.vu.lt).
 
 ![Build editor with seven part slots and the summary panel](docs/screenshots/builder.png)
 
