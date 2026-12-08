@@ -16,7 +16,7 @@
 
 | Contributor | Confirmed evidence |
 |---|---|
-| Yaroslav Kharchenko | Reports coordinating development, reviewing changes, managing GitHub and deploying to PythonAnywhere with substantial AI assistance. [Repository](https://github.com/kharchenko-y/PC-Build-Planner) and [classroom site](https://yarslv.pythonanywhere.com/). Additional individual analysis, implementation, testing and documentation evidence for student confirmation. |
+| Yaroslav Kharchenko | Reports coordinating development, reviewing changes, managing GitHub and deploying to PythonAnywhere. [Repository](https://github.com/kharchenko-y/PC-Build-Planner) and [classroom site](https://yarslv.pythonanywhere.com/). Additional individual analysis, implementation, testing and documentation evidence for student confirmation. |
 | Yurii Bat | Presented intermediate checkpoints, according to the team. The repository records a README edit in `91d3002`. Additional individual analysis, implementation, testing and documentation evidence for student confirmation. |
 | AI assistance | Supplied prototype and subsequent development/documentation, Claude interface redesign (see [redesign notes](07_interface_redesign.md)) and builder redesign (see [builder notes](08_builder_redesign.md)), and Codex checkpoint research, documentation, verification and compilation. Reference actual revisions and named test records. |
 
